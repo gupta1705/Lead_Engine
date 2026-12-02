@@ -68,7 +68,8 @@ def offline():
     people, total = ea.search("firm.com", ROLES, True)
     check("verified target roles, then verified senior candidates; never relax email status",
           [sorted(c.keys()) for c in calls],
-          [["contact_email_status", "person_titles", "q_organization_domains_list"],
+          # include_similar_titles is always said with the titles (2026-11-16, 8500b45)
+          [["contact_email_status", "include_similar_titles", "person_titles", "q_organization_domains_list"],
            ["contact_email_status", "q_organization_domains_list"]][:len(calls)])
     check("the pass that answered is the one that is used", (len(people), total), (1, 1))
 
@@ -174,15 +175,17 @@ def offline():
         dbconn.Db, apollo.key_is_set, ea.segment_config, sys.argv = keep
 
     live = json.loads((HERE.parent / "config" / "segment.us-production-houses.json").read_text(encoding="utf-8"))
-    check("production houses is the segment the owner turned on", ea.enrich_block(live)["enabled"], True)
+    # the owner, 2026-11-16: zero credits; every Apollo project's paid enrichment is off until a stated budget
+    check("production houses: Apollo paused (2026-11-16)", ea.enrich_block(live)["enabled"], False)
     for slug in ("lcx-clipping", "startup-acquisitions", "universal"):
         cfg = json.loads((HERE.parent / "config" / ("segment.%s.json" % slug)).read_text(encoding="utf-8"))
-        check("%s Apollo enrichment follows the sourcing policy" % slug,
-              ea.enrich_block(cfg)["enabled"], slug != "lcx-clipping")
-    check("production houses keeps its own rules: no weekly cap, no country hold, the old pick, no cross-project skip",
+        check("%s Apollo enrichment is off (Clipping by policy, the others paused)" % slug,
+              ea.enrich_block(cfg)["enabled"], False)
+    check("production houses keeps its own rules: a zero week while paused, no country hold, the old pick, no "
+          "cross-project skip",
           [ea.enrich_block(live)[k] for k in ("credits_per_week", "reveal_countries", "employer_check", "strict_roles",
                                               "skip_known_elsewhere")],
-          [None, [], False, False, False])
+          [0, [], False, False, False])
     check("  and none of LCX Services' 2026-10-07 guards: no site-read rule, no named-person rule, over 22.5",
           [ea.enrich_block(live)[k] for k in ("site_read", "named_for", "score_over")], [False, [], 22.5])
     for slug in ("lcx-clipping", "startup-acquisitions", "universal"):
@@ -192,9 +195,9 @@ def offline():
     print("\n-- LCX Services (the owner, 2026-10-07: \"Enriching from apollo is acceptable\")")
     lcx = json.loads((HERE.parent / "config" / "segment.lcx-services.json").read_text(encoding="utf-8"))
     b = ea.enrich_block(lcx)
-    check("on, inside a stated budget: 120 a week, 700 kept for the others, over 60, four countries",
+    check("paused (2026-11-16; was 120 a week), 700 kept for the others, over 60, four countries",
           (b["enabled"], b["credits_per_week"], b["keep_in_reserve"], b["score_over"], b["reveal_countries"]),
-          (True, 120, 700, 60.0, ["US", "GB", "IN", "AE"]))
+          (False, 0, 700, 60.0, ["US", "GB", "IN", "AE"]))
     check("  scoring v4 (2026-10-07): only leads whose own site was read; banks and mid-size companies need a"
           " named person, so an inbox alone does not end the search there",
           (b["site_read"], b["named_for"]), (True, ["corporate_teams", "financial_services"]))

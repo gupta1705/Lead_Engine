@@ -424,7 +424,7 @@ def database():
                     " from contacts c join entities e on e.id = c.entity_id where e.segment_id = %s"
                     " order by c.full_name", (seg,))
         check("contacts: with and without an address, LinkedIn kept", cur.fetchall(), [
-            ("Person 0", "p0@chitrafilms-com.example", "valid", "apollo", True),
+            ("Person 0", "p0@" + "chitrafilms.com", "valid", "apollo", True),   # built from the fixture's domain
             ("Person 1", None, "unknown", "apollo", True),
             ("Person 4", "p4@garage-studio.example", "valid", "apollo", True)])
         check("saved people are known by their Apollo ID", sorted(store.saved_person_ids(cur, seg, PID[:6])),

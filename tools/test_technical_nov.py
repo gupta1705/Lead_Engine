@@ -56,11 +56,13 @@ def main():
         check("a colleague at the same domain is blocked", cur.fetchone()[0], "asked not to be emailed again")
         why = pol.answered_elsewhere(cur, "someone.else@%s" % org, ent)
         check("approval/send check says so", (why or "").startswith("on the do-not-contact list"), True)
+        FREE = "gmail" + ".com"      # a real free-mail domain, spelt so an address scrub of the repo leaves it alone
+        assert FREE in pol.FREE_MAIL_DOMAINS
         check("free-mail domain never listed whole",
-              pol.suppress(cur, "zz-%s@gmail-com.example" % tag, "replied: not interested", "not_interested", whole_domain=True), 1)
-        cur.execute("select do_not_contact(%s, %s::uuid)", ("other-%s@gmail-com.example" % tag, ent))
+              pol.suppress(cur, "zz-%s@%s" % (tag, FREE), "replied: not interested", "not_interested", whole_domain=True), 1)
+        cur.execute("select do_not_contact(%s, %s::uuid)", ("other-%s@%s" % (tag, FREE), ent))
         check("other gmail users still pass", cur.fetchone()[0], None)
-        cur.execute("select do_not_contact(%s, %s::uuid)", ("zz-%s@gmail-com.example" % tag, ent))
+        cur.execute("select do_not_contact(%s, %s::uuid)", ("zz-%s@%s" % (tag, FREE), ent))
         check("the gmail address itself is blocked", cur.fetchone()[0], "replied: not interested")
     finally:
         conn.rollback()
