@@ -137,7 +137,7 @@ const CASES = [
     label: "obfuscated email is de-obfuscated",
     id: "UC_obfus",
     detail: channelDetail({
-      title: "Quiet Media", description: "Contact: hello [at] quietmedia [dot] com",
+      title: "Quiet Media", description: "Contact: hello [at] quietmedia-com [dot] example",
       country: "US", subs: 5000,
     }),
     expect: (r) => r && r.raw.extracted_email === "hello@quietmedia-com.example",
