@@ -13,7 +13,7 @@
 
 ![Lead Engine board (demo data)](docs/screenshot.png)
 
-**Live app:** [tvf-lead-engine.onrender.com](https://tvf-lead-engine.onrender.com/login)
+**Live app:** [tvf-lead-engine.onrender.com](https://tvf-lead-engine.onrender.com/)
 
 **The TVF Universal Lead Engine** is an internal business-development system that
 finds and qualifies leads from **Apollo only** for US Production Houses, Startup
