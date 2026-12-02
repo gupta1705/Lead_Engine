@@ -44,3 +44,7 @@ supabase/.temp/
 
 # every Gmail token: per segment and per mailbox (.gmail_token.<segment>.<mailbox>.json)
 .gmail_token*.json
+
+# lead exports never belong in git
+*.xlsx
+Previous_Leads/
