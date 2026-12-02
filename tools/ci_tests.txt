@@ -1,0 +1,27 @@
+# Tests CI runs: they need no database and no API keys (DB tests run locally, one at a time).
+tools/test_apollo_pilot.py
+tools/test_apollo_range_constraints.py
+tools/test_clipping_apollo.py
+tools/test_clipping_apollo_config.py
+tools/test_clipping_contact_payload.py
+tools/test_clipping_templates.py
+tools/test_contacts.py
+tools/test_draft_render.py
+tools/test_explain.py
+tools/test_lcx_judge.py
+tools/test_lcxs_pitch.py
+tools/test_lcxs_v3.py
+tools/test_mail_copy.py
+tools/test_mail_links.py
+tools/test_newsmatch.py
+tools/test_personname.py
+tools/test_ph_v3.py
+tools/test_podcast_throttle.py
+tools/test_recipient_selection.py
+tools/test_send_pacing.py
+tools/test_send_window.py
+tools/test_site_isolation.py
+tools/test_startup_acquisitions.py
+tools/test_startup_apollo.py
+tools/test_startup_signals.py
+tools/test_subjects.py

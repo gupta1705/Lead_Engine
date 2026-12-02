@@ -1,5 +1,18 @@
 # TVF Universal Lead Engine
 
+<!-- header:recruiter -->
+[![CI](https://github.com/gupta1705/Lead_Engine/actions/workflows/ci.yml/badge.svg)](https://github.com/gupta1705/Lead_Engine/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
+![MCP](https://img.shields.io/badge/MCP%20server-2563EB)
+![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
+[![Try the demo](https://img.shields.io/badge/Try%20the%20demo-made--up%20data-E5484D)](https://tvf-lead-engine.onrender.com/demo)
+
+> **Impact:** used daily by TVF and LCX sales teams. Turned ~40 person-hours of weekly lead work into ~3 hours of processing and approval for ~240 leads a week, and scaled outreach up to 100×, with a person approving every email.
+
+![Lead Engine board (demo data)](docs/screenshot.png)
+
 **Live app:** [tvf-lead-engine.onrender.com](https://tvf-lead-engine.onrender.com/login)
 
 **The TVF Universal Lead Engine** is an internal business-development system that
@@ -72,3 +85,7 @@ Postal addresses are optional and omitted from the default footer.
 | `config/` | The segment config — rubric, gates, sources, templates |
 | `n8n/discovery/` | The harvest connectors (n8n workflows + their code nodes) |
 | `docs/` | Runbooks and the deployment guide |
+
+---
+
+<sub>Built for The Viral Fever (TVF). Code shared with permission; all rights reserved by TVF.</sub>

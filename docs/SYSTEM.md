@@ -384,30 +384,31 @@ weekly refresh and check `source_runs` where `source='podcast_index'`).
 
 ## 14. Change log (newest first; add every change here)
 
-* **2026-11-26** `d35fafe` Restart closes stale 'running' rows (`close_interrupted`); a person's cancel writes "cancelled by <login>" on the email itself (Upagnya's 17 follow-ups of 2026-11-13 looked unexplained: she cancelled them, the reason was only on the first email). Stale tests brought up to the owner's later decisions: Clipping sign-off "Regards, <name>" and catalogue subject (test_approver_sign, test_subjects), one follow-up in every project and auto-replies negative (test_outreach_policy), the 2026-11-16 Apollo pause (test_lcx_services, test_apollo_sourcing and test_api now set their own budget inside the rolled-back transaction). Live: Elevation Capital (lcx-startups) rejected as an investor, its draft withdrawn; the one-time `finish_run` pipeline and schedule entry removed. LCX for Startups second grant result: 7 search pages + 40 founder emails (97 of 100 credits used in all), 531 new startups (213 India, 161 UK, 157 US), 80 shortlisted, 80 drafts (79 after the rejection).
-* **2026-11-26** `007c33d` LCX Services and LCX for Startups send window now ends 11:00 (was 10:30), as Clipping's, so 100 a day per address fits one time zone (live too; approved emails replan via PLAN_KEYS).
-* **2026-11-26** `ccb2ce4` Daily sending limit per address 80 -> 100 (owner's choice; sql/51 applied live, `mailbox_store.DEFAULT_CAP`, users.py, app.js, docs.html).
-* **2026-11-26** `ddf241c` Site check: each site in its own process, killed at 240 s (`read_isolated`); the thread deadline of 4946168 did not fire on the server (froze again at 13:53 after one site).
-* **2026-11-26** `4946168` Site check: `SITE_DEADLINE` 240 s per site; a site past it is skipped, not waited on (the run froze again at 13:27 right after its first site, as at 17:12 the day before).
-* **2026-11-26** `7c807df` Subjects: drafted subjects at most 7 words in every project (`subject_max_words` 7, live too); a person's own subject may be any length (approval check removed); follow-ups never capped. Jobs: `max_minutes` (verify_sites 90) after the site check hung a second time (17:12 on 2026-11-25 to the restart on 2026-11-26) and blocked the outreach tick; the stuck `finish_run` rows marked failed by hand.
-* **2026-11-25** `c7821e3` sql/50 (applied live): a bounce in an Apollo-only project (LCX Services) was refused by the contacts trigger because `mark_bounce` changes `verifier`, so every reply pull that met one rolled back (182 failed `pull_replies` from 2026-11-23). Downgrades away from `valid` now always pass.
-* **2026-11-25** `e687d31` Site check could freeze on a slow site: `read_capped` caps each page at 30 s in all (test in `test_technical_nov.py`). The 14:05 LCX for Startups run froze in `verify_sites` at 14:17 after ~130 of 531 new startups; its two `pipeline_runs` rows were marked failed by hand and the rest ran as a live-only pipeline `finish_run` (verify_sites, promote_chain, enrich_apollo_project, promote_chain) from a one-time schedule entry, both removed afterwards.
+* **2026-12-02** `PENDING` Repo hygiene for the public GitHub page (no app or DB change): lead spreadsheets (`Previous_Leads/`, `docs/*leads*.xlsx`) and real prospects' email domains removed from all git history with git filter-repo (addresses in tests/SQL/docs now end in `<domain>.example`; theviralfever.com and lightscameraexperiment.com kept), so every commit id before this line was rewritten and the ids in this log were remapped. `.gitignore` now ignores `*.xlsx` and `Previous_Leads/`. Added GitHub Actions CI (`.github/workflows/ci.yml`): the 26 tests in `tools/ci_tests.txt` that need no database or keys, plus the n8n fixtures. README gained badges, an impact line and a demo screenshot (`docs/screenshot.png`, made-up data).
+* **2026-11-26** `6e7f1d5` Restart closes stale 'running' rows (`close_interrupted`); a person's cancel writes "cancelled by <login>" on the email itself (Upagnya's 17 follow-ups of 2026-11-13 looked unexplained: she cancelled them, the reason was only on the first email). Stale tests brought up to the owner's later decisions: Clipping sign-off "Regards, <name>" and catalogue subject (test_approver_sign, test_subjects), one follow-up in every project and auto-replies negative (test_outreach_policy), the 2026-11-16 Apollo pause (test_lcx_services, test_apollo_sourcing and test_api now set their own budget inside the rolled-back transaction). Live: Elevation Capital (lcx-startups) rejected as an investor, its draft withdrawn; the one-time `finish_run` pipeline and schedule entry removed. LCX for Startups second grant result: 7 search pages + 40 founder emails (97 of 100 credits used in all), 531 new startups (213 India, 161 UK, 157 US), 80 shortlisted, 80 drafts (79 after the rejection).
+* **2026-11-26** `57552bd` LCX Services and LCX for Startups send window now ends 11:00 (was 10:30), as Clipping's, so 100 a day per address fits one time zone (live too; approved emails replan via PLAN_KEYS).
+* **2026-11-26** `3315900` Daily sending limit per address 80 -> 100 (owner's choice; sql/51 applied live, `mailbox_store.DEFAULT_CAP`, users.py, app.js, docs.html).
+* **2026-11-26** `db56aba` Site check: each site in its own process, killed at 240 s (`read_isolated`); the thread deadline of 4946168 did not fire on the server (froze again at 13:53 after one site).
+* **2026-11-26** `ff86ba6` Site check: `SITE_DEADLINE` 240 s per site; a site past it is skipped, not waited on (the run froze again at 13:27 right after its first site, as at 17:12 the day before).
+* **2026-11-26** `89a2da7` Subjects: drafted subjects at most 7 words in every project (`subject_max_words` 7, live too); a person's own subject may be any length (approval check removed); follow-ups never capped. Jobs: `max_minutes` (verify_sites 90) after the site check hung a second time (17:12 on 2026-11-25 to the restart on 2026-11-26) and blocked the outreach tick; the stuck `finish_run` rows marked failed by hand.
+* **2026-11-25** `cea49a1` sql/50 (applied live): a bounce in an Apollo-only project (LCX Services) was refused by the contacts trigger because `mark_bounce` changes `verifier`, so every reply pull that met one rolled back (182 failed `pull_replies` from 2026-11-23). Downgrades away from `valid` now always pass.
+* **2026-11-25** `ff30d38` Site check could freeze on a slow site: `read_capped` caps each page at 30 s in all (test in `test_technical_nov.py`). The 14:05 LCX for Startups run froze in `verify_sites` at 14:17 after ~130 of 531 new startups; its two `pipeline_runs` rows were marked failed by hand and the rest ran as a live-only pipeline `finish_run` (verify_sites, promote_chain, enrich_apollo_project, promote_chain) from a one-time schedule entry, both removed afterwards.
 * **2026-11-25** LCX for Startups: owner granted 50 more Apollo credits (`credits_total` 100) and asked to run now. The 13:50 UTC one-time run spent nothing (`credits_per_week` 50 already used since Friday), so `credits_per_week` is now 100 (the all-time `credits_total` 100 still binds) and it ran again at 14:05 from a one-time live schedule entry.
-* **2026-11-25** `a99fd6f` LCX for Startups: "investor, not a startup" wrong-buyer rule; founder headline/city matched by name; UK shown as United Kingdom.
-* **2026-11-25** `1d983d4` LCX for Startups: India-first early-stage searches (`countries`, `weight`), India full market bonus (`geography.priority_countries`, +8), early-stage size band, 4 deck services, Startup profile box on the lead sheet.
-* **2026-11-19** `fc50871` New project LCX for Startups (`lcx-startups`, sql/03h): Startup Package to startups; `credits_total` one-off Apollo grant (50) in `apollo_budget`.
-* **2026-11-19** `4721af0` Follow-ups on Saturdays only, up to 50 per address (`followup_day`, `followup_daily_cap`); live config patched with jsonb_set (only those keys). `tools/discover_apollo.py --searches <prefix>` runs only matching searches.
-* **2026-11-17** Completed owner-requested Clipping refresh on Render after `2ceaf38`: all fourteen steps OK. Staged 404 candidates (398 Podcast Index, three YouTube, one Wikidata and two publisher groups); promotion/dedupe created 332 records. Final gates archived 248, leaving 84 new open leads (50 shortlisted, 34 ready for review); 62 have usable, allowed, unsuppressed contact addresses under contact ranking. Twenty new template drafts created. Apple returned repeated throttling; the new guard stopped that source after three attempts and allowed others to finish. No Apollo credits, approvals or sends from the refresh; optional Apollo switch stayed disabled. Approved/conversation retention safeguards retained; temporary schedules/pipeline aliases removed. Raw staged/address counts reported during the run were provisional, before final qualification.
+* **2026-11-25** `bdce71b` LCX for Startups: "investor, not a startup" wrong-buyer rule; founder headline/city matched by name; UK shown as United Kingdom.
+* **2026-11-25** `8b9b38c` LCX for Startups: India-first early-stage searches (`countries`, `weight`), India full market bonus (`geography.priority_countries`, +8), early-stage size band, 4 deck services, Startup profile box on the lead sheet.
+* **2026-11-19** `3c4b25b` New project LCX for Startups (`lcx-startups`, sql/03h): Startup Package to startups; `credits_total` one-off Apollo grant (50) in `apollo_budget`.
+* **2026-11-19** `0b33848` Follow-ups on Saturdays only, up to 50 per address (`followup_day`, `followup_daily_cap`); live config patched with jsonb_set (only those keys). `tools/discover_apollo.py --searches <prefix>` runs only matching searches.
+* **2026-11-17** Completed owner-requested Clipping refresh on Render after `2ccd89b`: all fourteen steps OK. Staged 404 candidates (398 Podcast Index, three YouTube, one Wikidata and two publisher groups); promotion/dedupe created 332 records. Final gates archived 248, leaving 84 new open leads (50 shortlisted, 34 ready for review); 62 have usable, allowed, unsuppressed contact addresses under contact ranking. Twenty new template drafts created. Apple returned repeated throttling; the new guard stopped that source after three attempts and allowed others to finish. No Apollo credits, approvals or sends from the refresh; optional Apollo switch stayed disabled. Approved/conversation retention safeguards retained; temporary schedules/pipeline aliases removed. Raw staged/address counts reported during the run were provisional, before final qualification.
 
-* **2026-11-17** `2ceaf38` Owner-requested Clipping refresh started using existing sources, 14-day retention and protected approvals/conversations; Apollo remains disabled. Initial server Apple pass staged no candidates after eight minutes. Added graceful stop after repeated Apple throttling so other sources can proceed; prior candidates are retained and the source run records the refusal. Three offline throttle/success/empty-result tests passed.
+* **2026-11-17** `2ccd89b` Owner-requested Clipping refresh started using existing sources, 14-day retention and protected approvals/conversations; Apollo remains disabled. Initial server Apple pass staged no candidates after eight minutes. Added graceful stop after repeated Apple throttling so other sources can proceed; prior candidates are retained and the source run records the refusal. Three offline throttle/success/empty-result tests passed.
 
-* **2026-11-16** Executed `17aaba7` server Apollo pilot under owner's 50/50 grant: Render balance verified at 2,520, four credits used, 2,516 left. 294 startup research candidates added, 50 evidence checks, zero qualifying new contact reveals; six Clipping business searches yielded no confident contacts. Confirmed both spending switches disabled and removed the one-time schedule; pipeline completed OK. Candidate counts are not confirmed acquisition opportunities. No pilot approvals/sends.
+* **2026-11-16** Executed `7e537e3` server Apollo pilot under owner's 50/50 grant: Render balance verified at 2,520, four credits used, 2,516 left. 294 startup research candidates added, 50 evidence checks, zero qualifying new contact reveals; six Clipping business searches yielded no confident contacts. Confirmed both spending switches disabled and removed the one-time schedule; pipeline completed OK. Candidate counts are not confirmed acquisition opportunities. No pilot approvals/sends.
 
-* **2026-11-16** `17aaba7` Added a durable server-side capped Apollo pilot runner to use Render's key without exporting it or requiring a browser login. Five offline guards verify per-segment/total caps, endpoint restrictions, the balance reserve and uncertain-request accounting. Pilot results and server-reported balance are recorded in segment config; no new public endpoint or access grants.
+* **2026-11-16** `7e537e3` Added a durable server-side capped Apollo pilot runner to use Render's key without exporting it or requiring a browser login. Five offline guards verify per-segment/total caps, endpoint restrictions, the balance reserve and uncertain-request accounting. Pilot results and server-reported balance are recorded in segment config; no new public endpoint or access grants.
 
-* **2026-11-16** `aa9f6af` Capped Apollo pilot prepared: maximum 100 credits total (50 Clipping, 50 Startup), reserve 700; disabled until balance verification. Local balance check blocked by Apollo payment error; no paid searches/reveals, leads, email changes or sends. Existing sources, qualification and recipient selection retained.
+* **2026-11-16** `153e625` Capped Apollo pilot prepared: maximum 100 credits total (50 Clipping, 50 Startup), reserve 700; disabled until balance verification. Local balance check blocked by Apollo payment error; no paid searches/reveals, leads, email changes or sends. Existing sources, qualification and recipient selection retained.
 
-* **2026-11-16** `176c4de` Optional LCX Clipping Apollo contact matching: preserved
+* **2026-11-16** `2b7207a` Optional LCX Clipping Apollo contact matching: preserved
   existing discovery and recipient-selection flow, added qualified business/contact matching,
   verification provenance and a paused-state notice. Separate spending switch stays OFF with zero
   run/week budgets. No Apollo calls, credits, lead/contact changes, approvals or sends during release.
@@ -416,7 +417,7 @@ weekly refresh and check `source_runs` where `source='podcast_index'`).
   regressions passed, with mobile layout inspected. Repo/config/SQL self-check GREEN. Database fixture
   tests were not run against production; no live Apollo requests were used for validation.
 
-* **2026-11-16** `580c30e` Startup Apollo parameter research and implementation:
+* **2026-11-16** `8500b45` Startup Apollo parameter research and implementation:
   twelve Mumbai-first sector/decline/broad presets, strict founder/owner/CEO/MD contact searches,
   signed-range/scalar manual-filter fixes and preserved Mumbai HQ constraints. Owner's no-credit
   directive applied live to all four Apollo projects: disabled, run/week zero. No Apollo requests,
@@ -424,7 +425,7 @@ weekly refresh and check `source_runs` where `source='podcast_index'`).
   Validated with 40 offline payload, no-spend guard, contact fallback, shared-policy and acquisition-rubric
   tests; repository/config/SQL self-check GREEN. No live Apollo request was used for validation.
 
-* **2026-11-16** `3e15335` Sending pace increased to two per minute per connected account: 30-second gap and
+* **2026-11-16** `79a7890` Sending pace increased to two per minute per connected account: 30-second gap and
   zero extra planning padding across five projects. Existing one-hour Clipping window and other
   project windows retained, as are mailbox daily caps. Pacing changes invalidate stored plan keys
   so already-approved emails use the new cadence. Validation: 221 window regressions and four
@@ -432,7 +433,7 @@ weekly refresh and check `source_runs` where `source='podcast_index'`).
   respecting the next-day cap. The broader database sender regression was stopped and rolled back
   because running pipeline entries were present; no test emails sent and no approvals changed.
 
-* **2026-11-16** `dee426a` Startup acquisition targeting: full company purchases only, Andheri West proximity,
+* **2026-11-16** `ff8af13` Startup acquisition targeting: full company purchases only, Andheri West proximity,
   India-wide Mumbai-first searches, media/creator/consumer plus software/AI, 100-point evidence
   rubric, strict below-INR-1-crore asking-price check and sourced research form. Paused Startup
   Apollo spending live (enabled false, run/week 0), reassessed existing open leads without changing
@@ -441,38 +442,38 @@ weekly refresh and check `source_runs` where `source='podcast_index'`).
   existing Apollo policy/routing and headline regressions, browser form checks. Live refresh assessed
   151 open records: zero currently contact-research-ready and zero confirmed asking prices.
 
-* **2026-11-16** `f5f9021` Follow-up sender reporting fixed: approvals and API/MCP details use
+* **2026-11-16** `fcbc532` Follow-up sender reporting fixed: approvals and API/MCP details use
   the opener's actual From/mailbox, including TVF originals under an LCX-only opener
   policy. Sender explicitly preserves the original identity and holds missing routing
   details. No new approvals or changes to sending limits, windows or email wording.
 
 * **2026-11-13** Daily sending limit per address 50 -> 80 (owner's choice; sql/49, `mailbox_store.DEFAULT_CAP`).
-* **2026-11-13** `6f407e7` Outreach strip wording: `N/50 sent today`, "approved, going out", and "there is no approval limit" (it read like an approval cap).
-* **2026-11-13** `c73b9a0` This file and `CLAUDE.md` created.
-* **2026-11-13** `46af6b1` Replies are positive or negative only; every negative (incl. out-of-office,
+* **2026-11-13** `9c6da04` Outreach strip wording: `N/50 sent today`, "approved, going out", and "there is no approval limit" (it read like an approval cap).
+* **2026-11-13** `0adf3b6` This file and `CLAUDE.md` created.
+* **2026-11-13** `de441ce` Replies are positive or negative only; every negative (incl. out-of-office,
   bounce, unread inbox, unclear) is suppressed. `NOT_A_REPLY_KINDS` / `real_reply()` keep reply counts
   honest. Backfill: 4 neutral -> negative, all negative addresses suppressed.
-* **2026-11-13** `4c59017` LCX projects send first emails from the approver's
+* **2026-11-13** `1b6fa31` LCX projects send first emails from the approver's
   @lightscameraexperiment.com alias (`send_as_domain`); Clipping window 10:00-11:00. Follow-ups already
   kept the thread's mailbox and From.
-* **2026-11-13** `6b11420` Leads: "Status: Email to approve" filter, `email_status` on lead rows; approving
+* **2026-11-13** `a61ab7a` Leads: "Status: Email to approve" filter, `email_status` on lead rows; approving
   from a lead opens the next lead to approve.
-* **2026-11-12** `e28a3f8` Podcast Index source; auto-replies from mail headers; do-not-contact list
+* **2026-11-12** `feab8bd` Podcast Index source; auto-replies from mail headers; do-not-contact list
   (sql/48, `tools/suppress.py`); YouTube 30-day freshness job. First run: 72 refreshed, 914 profiles and
   675 staged candidates reduced.
-* **2026-11-12** `a588fe0` Clipping lead quality (sql/47 contact ranking, networks, dormant skip,
+* **2026-11-12** `54df310` Clipping lead quality (sql/47 contact ranking, networks, dormant skip,
   YouTube contact requirement, replies-by-lead report) and the AI marks replies itself.
 * **2026-11-10** Clipping drafts re-rendered to the owner's template (191 drafts).
-* **2026-11-01** `ecd8a57` Public demo.
-* **2026-10-29** `852cfc4` Waiting on us (sql/46).
-* **2026-10-28** `3ce30fe` Reply alerts and daily reminder (sql/45).
-* **2026-10-27** `879d31d` Team report, In conversation tab, in-app Docs.
-* **2026-10-26** `328a048`/`5fd766f` API v1 and MCP, approve per key, OAuth for claude.ai.
-* **2026-10-23** `c5cdbec` One follow-up after 4 days for every project; `2d960fc` Add a lead (manual).
-* **2026-10-22** `d291981` Default CC.
-* **2026-10-21** `83949eb` Clipping sends from each approver's Gmail.
+* **2026-11-01** `01a8487` Public demo.
+* **2026-10-29** `588fd73` Waiting on us (sql/46).
+* **2026-10-28** `2199c9e` Reply alerts and daily reminder (sql/45).
+* **2026-10-27** `1301806` Team report, In conversation tab, in-app Docs.
+* **2026-10-26** `c951ba8`/`d87bc7e` API v1 and MCP, approve per key, OAuth for claude.ai.
+* **2026-10-23** `530e8bc` One follow-up after 4 days for every project; `beaeeb8` Add a lead (manual).
+* **2026-10-22** `2174990` Default CC.
+* **2026-10-21** `97008e7` Clipping sends from each approver's Gmail.
 * **2026-10-19** Apollo-only intake for the four Apollo projects; Clipping and Startups sending resumed.
 * **2026-10-14** Each person connects their own Gmail in the app.
 * **2026-10-12** Send window on the recipient's clock.
-* **2026-09-27** `edfd385` UI redesign. **2026-09-26** one login per person, sending from own Gmail.
+* **2026-09-27** `aa55bd5` UI redesign. **2026-09-26** one login per person, sending from own Gmail.
 * **2026-09-09** LCX Clipping project created.
